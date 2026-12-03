@@ -13,7 +13,7 @@ Il proprietario scrive in italiano, spesso dal telefono. Rispondi in italiano, i
 
 ## Regole
 
-1. **Il sito è pubblico.** Non inserire mai l'indirizzo dell'alloggio (resta "zona Bayswater", senza via né numero), numeri di telefono, codici di prenotazione, nomi completi o foto della famiglia.
+1. **Il sito è pubblico.** Non inserire mai l'indirizzo dell'alloggio (resta "Londra ovest, zona West Ealing", senza via né numero), numeri di telefono, codici di prenotazione, nomi completi o foto della famiglia.
 2. **Pubblicazione.** GitHub Pages pubblica solo `main`. Se lavori su un altro branch, apri una pull request e chiedi al proprietario se unirla: finché non è in `main`, il sito non cambia.
 3. **Messaggi di commit** in italiano, descrittivi ("Sposta il London Eye alle 15:00"): servono per riportare poi le stesse modifiche nella versione completa che sta sul Mac.
 4. **Verifica.** Dopo ogni modifica controlla che la pagina si apra e che il JS sia valido, per esempio estraendo gli script e passandoli a `node --check`. Dopo il push, il sito si aggiorna in 1–2 minuti.
