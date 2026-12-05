@@ -204,6 +204,14 @@ textarea{min-height:100px;resize:vertical}
 
 /* Oggi: giorno e tappa in corso durante il viaggio */
 .stop{scroll-margin-top:70px}
+/* Fatto: spunta per tappa e orari ricalcolati */
+.fatto{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer;justify-self:start;padding:4px 0}
+.fatto input{width:18px;height:18px;accent-color:var(--district)}
+.stop.done .what>*:not(.fatto){opacity:.55}
+.stop.done .fatto{color:var(--district)}
+.time .prev{display:block;font-weight:400;font-size:.75rem;color:var(--muted);text-decoration:line-through}
+.time .ric{display:block;color:var(--red)}
+.ritardo{font-size:.85rem;font-weight:700;color:var(--red)}
 nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surface)}
 .tag.today-tag{background:var(--red);color:var(--surface)}
 .stop.now{background:var(--note-bg);border-radius:10px;padding-inline:10px;margin-inline:-10px}
@@ -329,7 +337,7 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
     <li class="stop"><div class="time">9:30</div><div class="what">
       <h3>Victoria: sconto ragazzi</h3>
       <p>Al <b>Visitor Centre</b> della stazione fate attivare lo sconto <b>Young Visitor</b>: metà tariffa per i ragazzi dagli 11 ai 15 anni. Poi 12 minuti a piedi fino a Buckingham Palace.</p></div></li>
-    <li class="stop"><div class="time">10:45</div><div class="what">
+    <li class="stop" data-fisso><div class="time">10:45</div><div class="what">
       <h3>Cambio della Guardia a Buckingham Palace</h3>
       <p>La cerimonia inizia alle 11:00 e dura circa 45 minuti, con la banda. Mettetevi davanti alla cancellata o sui gradini del Victoria Memorial. In inverno non si tiene tutti i giorni: verificate il calendario.</p>
       <div class="tags"><span class="tag free">Gratis</span></div>
@@ -368,7 +376,7 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
       <p>Arrivate con un po' di anticipo: all'ingresso c'è il controllo delle borse.</p>
       <div class="ride"><span class="line t">Jubilee</span> Bond Street → Green Park · 1 fermata</div>
       <div class="ride"><span class="line p">Piccadilly</span> Green Park → South Kensington · 3 fermate</div></div></li>
-    <li class="stop"><div class="time">16:30</div><div class="what">
+    <li class="stop" data-fisso><div class="time">16:30</div><div class="what">
       <h3>Natural History Museum</h3>
       <p>Biglietto delle <b>16:30</b>, chiusura alle 17:50. In poco più di un'ora: la sala centrale con la balenottera azzurra, la galleria dei dinosauri e la sala dei terremoti.</p>
       <div class="tags"><span class="tag ok">Biglietto acquistato</span></div>
@@ -390,71 +398,73 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
 
 <!-- SABATO -->
 <section id="sabato">
-  <div class="sec-head"><h2>King's Cross, la City, Neal's Yard e Battersea</h2><span class="date">Sabato 5 dicembre</span></div>
-  <p class="lead">Mattina tra King's Cross e la City, primo pomeriggio alla Tate Modern, poi Neal's Yard a Covent Garden e la sera alla Battersea Power Station. Lo Science Museum è facoltativo: avete già il Natural History venerdì e il British Museum domenica.</p>
+  <div class="sec-head"><h2>King's Cross, Camden, la City e Battersea</h2><span class="date">Sabato 5 dicembre</span></div>
+  <p class="lead">Mattina tra King's Cross e la City, poi Camden Market, nel pomeriggio la Torre e la City con il giardino panoramico Garden at 120, la sera alla Battersea Power Station. Lo Science Museum è facoltativo: avete già il Natural History venerdì e il British Museum domenica.</p>
   <ol class="tl">
-    <li class="stop"><div class="time">8:00</div><div class="what">
+    <li class="stop"><div class="time">8:30</div><div class="what">
       <h3>Partenza</h3>
       <p>A Farringdon si cambia: un treno Circle, Hammersmith &amp; City o Metropolitan per King's Cross, 1 fermata.</p>
       <div class="ride"><span class="line t">Elizabeth</span> West Ealing → Farringdon · ~25 min, diretta</div>
       <div class="ride"><span class="line c">Circle</span> Farringdon → King's Cross St Pancras · 1 fermata</div>
       <p class="film"><b>Film sul tragitto:</b> il treno passa da <b>Paddington</b>. Un giorno che avete tempo potete scendere lì 10 minuti per la statua dell'orso Paddington, dentro la stazione, e poi riprendere il treno.</p></div></li>
-    <li class="stop"><div class="time">8:45</div><div class="what">
+    <li class="stop"><div class="time">9:15</div><div class="what">
       <h3>Binario 9¾ e St Pancras</h3>
       <p>Il carrello nel muro: la foto con il vostro telefono è gratuita. Arrivate presto, più tardi la coda è lunghissima. Di fronte, la facciata rossa di <b>St Pancras</b>, dove passa la Ford Anglia volante.</p>
       <div class="tags"><span class="tag hp">Harry Potter</span><span class="tag free">Gratis</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Platform+9+3/4+King's+Cross" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">9:20</div><div class="what">
-      <h3>Verso la Torre</h3>
-      <div class="ride"><span class="line c">Circle</span> King's Cross St Pancras → Tower Hill · ~20 min, diretta</div></div></li>
     <li class="stop"><div class="time">9:45</div><div class="what">
+      <h3>Verso Camden</h3>
+      <div class="ride"><span class="line t">Northern</span> King's Cross St Pancras → Camden Town · 2 fermate</div></div></li>
+    <li class="stop"><div class="time">10:00</div><div class="what">
+      <h3>Camden Town e Camden Market</h3>
+      <p>Facciate decorate con scarpe giganti e draghi, centinaia di bancarelle, cibo di strada da tutto il mondo e il Regent's Canal con le chiuse. Il sabato è il giorno più vivace e affollato: tenetevi vicini. Le bancarelle aprono verso le 10: verificate sul sito ufficiale. Prendete qui uno spuntino: il pranzo arriva tardi.</p>
+      <div class="tags"><span class="tag free">Gratis</span></div>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Camden+Market" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
+    <li class="stop"><div class="time">11:15</div><div class="what">
+      <h3>Verso la Torre</h3>
+      <p>Prendete un treno Northern che passa da <b>Bank</b> (non da Charing Cross). Da Bank alla Torre circa 15 minuti a piedi, oppure da Monument una fermata fino a Tower Hill.</p>
+      <div class="ride"><span class="line t">Northern</span> Camden Town → Bank · ~15 min</div>
+      <div class="ride"><span class="line d">District</span> Monument → Tower Hill · 1 fermata</div></div></li>
+    <li class="stop"><div class="time">11:45</div><div class="what">
       <h3>Torre di Londra</h3>
       <p>Apre alle 9:00. Gioielli della Corona, Beefeaters, corvi. Circa 2 ore.</p>
       <div class="tags"><span class="tag book">Biglietti online</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tower+of+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">11:45</div><div class="what">
+    <li class="stop"><div class="time">13:45</div><div class="what">
       <h3>Tower Bridge</h3>
       <p>Camminamento in alto con il pavimento di vetro.</p>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tower+Bridge" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">12:45</div><div class="what">
+    <li class="stop"><div class="time">14:30</div><div class="what">
       <h3>Pranzo al Borough Market</h3>
       <p>Circa 15 minuti a piedi lungo la riva sud del Tamigi. Il sabato è affollato: tenetevi vicini.</p>
       <p class="film"><b>Film sul tragitto:</b> sopra il pub The Globe c'era la casa di <i>Bridget Jones</i>. In <b>Stoney Street</b>, al lato del mercato, hanno girato il Paiolo Magico del <i>Prigioniero di Azkaban</i>.</p>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Borough+Market+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">13:45</div><div class="what">
+    <li class="stop"><div class="time">15:30</div><div class="what">
       <h3>Leadenhall Market</h3>
       <p>Attraversate il London Bridge. Il mercato vittoriano è stato Diagon Alley nella <i>Pietra Filosofale</i>. In <b>Bull's Head Passage</b> c'è la porta blu usata come ingresso del Paiolo Magico. Alcuni negozi il sabato sono chiusi, ma il mercato si visita.</p>
       <div class="tags"><span class="tag hp">Harry Potter</span><span class="tag free">Gratis</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bull's+Head+Passage+Leadenhall+Market" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">14:30</div><div class="what">
+    <li class="stop"><div class="time">16:00</div><div class="what">
+      <h3>Garden at 120</h3>
+      <p>Due o tre minuti a piedi da Leadenhall. Un giardino gratuito in cima al grattacielo di 120 Fenchurch Street, con vista su Tower Bridge, il Gherkin e il Tamigi. Orari e prenotazione vanno controllati sul sito ufficiale; con brutto tempo può restare chiuso.</p>
+      <div class="tags"><span class="tag free">Gratis</span></div>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Garden+at+120+Fenchurch+Street" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
+    <li class="stop"><div class="time">16:30</div><div class="what">
       <h3>St Paul's e Millennium Bridge</h3>
-      <p>La cattedrale (domenica è chiusa ai turisti, quindi oggi), poi a piedi sul ponte distrutto dai Mangiamorte nel <i>Principe Mezzosangue</i>. Dall'altra parte del fiume c'è la Tate Modern.</p>
+      <p>A quest'ora la cattedrale è probabilmente già chiusa alle visite: vedetela da fuori. Poi a piedi sul ponte distrutto dai Mangiamorte nel <i>Principe Mezzosangue</i>. Dall'altra parte del fiume c'è la Tate Modern, che vedete solo da fuori.</p>
       <div class="tags"><span class="tag hp">Harry Potter</span><span class="tag free">Gratis</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Millennium+Bridge+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">15:00</div><div class="what">
-      <h3>Tate Modern</h3>
-      <p>Il museo d'arte moderna nell'ex centrale elettrica, gratuito. In un'ora: la gigantesca Turbine Hall all'ingresso, qualche sala della collezione (Picasso, Warhol, Dalí) e la terrazza panoramica al 10° piano dell'edificio Blavatnik, con vista su St Paul's.</p>
-      <div class="tags"><span class="tag free">Gratis</span></div>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tate+Modern" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">16:05</div><div class="what">
-      <h3>Verso Covent Garden</h3>
-      <p>Si torna indietro sul Millennium Bridge fino alla fermata di St Paul's, circa 10 minuti a piedi. Da Tottenham Court Road, 8 minuti a piedi.</p>
-      <div class="ride"><span class="line ce">Central</span> St Paul's → Tottenham Court Road · 3 fermate</div></div></li>
-    <li class="stop"><div class="time">16:45</div><div class="what">
-      <h3>Neal's Yard e Seven Dials</h3>
-      <p>Un cortiletto nascosto con le facciate dipinte di colori vivaci, vasi di fiori e piccoli caffè. A due passi c'è <b>Seven Dials</b>, l'incrocio di sette strade con la colonna delle meridiane, e intorno le luci di Natale di Covent Garden.</p>
-      <div class="tags"><span class="tag free">Gratis</span></div>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Neal's+Yard+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">17:30</div><div class="what">
+    <li class="stop"><div class="time">17:00</div><div class="what">
       <h3>Verso Battersea</h3>
-      <p>Tornate a Tottenham Court Road e prendete la Northern line verso sud: salite su un treno con scritto <b>Battersea Power Station</b>.</p>
-      <div class="ride"><span class="line t">Northern</span> Tottenham Court Road → Battersea Power Station · ~15 min</div></div></li>
-    <li class="stop"><div class="time">18:00</div><div class="what">
+      <p>Dalla fine del Millennium Bridge, sulla riva sud, circa 10–15 minuti a piedi fino alla fermata di Southwark. A Waterloo prendete la Northern line verso sud, su un treno con scritto <b>Battersea Power Station</b>.</p>
+      <div class="ride"><span class="line t">Jubilee</span> Southwark → Waterloo · 1 fermata</div>
+      <div class="ride"><span class="line t">Northern</span> Waterloo → Battersea Power Station · ~10 min</div></div></li>
+    <li class="stop"><div class="time">17:30</div><div class="what">
       <h3>Battersea Power Station</h3>
       <p>La grande centrale elettrica in mattoni con le quattro ciminiere bianche, oggi piena di negozi e ristoranti: buon posto per cenare tutti insieme. Con il <b>Lift 109</b> si sale in ascensore di vetro dentro una ciminiera, fino in cima: orari e biglietti sul sito ufficiale.</p>
       <div class="tags"><span class="tag book">Lift 109: prenotare</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=Battersea+Power+Station" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
-    <li class="stop"><div class="time">~20:00</div><div class="what">
+    <li class="stop"><div class="time">~20:15</div><div class="what">
       <h3>Rientro</h3>
       <p>A Tottenham Court Road si cambia: Elizabeth line verso ovest. Guardate sul tabellone che il treno fermi a West Ealing.</p>
       <div class="ride"><span class="line t">Northern</span> Battersea Power Station → Tottenham Court Road · ~15 min</div>
@@ -480,7 +490,7 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
       <p>Dalla fermata, 10 minuti a piedi attraverso il parco fino a Horse Guards Parade.</p>
       <div class="ride"><span class="line t">Elizabeth</span> West Ealing → Ealing Broadway · 1 fermata</div>
       <div class="ride"><span class="line d">District</span> Ealing Broadway → St James's Park · ~30 min, diretta</div></div></li>
-    <li class="stop"><div class="time">10:00</div><div class="what">
+    <li class="stop" data-fisso><div class="time">10:00</div><div class="what">
       <h3>Cambio della guardia a cavallo a Horse Guards</h3>
       <p>La domenica alle 10:00, circa 30 minuti, sulla piazza d'armi di Horse Guards Parade. Arrivate 10 minuti prima. Verificate l'orario sul calendario ufficiale.</p>
       <div class="tags"><span class="tag free">Gratis</span></div>
@@ -494,25 +504,28 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
       <h3>Verso il British Museum</h3>
       <p>Da Tottenham Court Road sono 8 minuti a piedi. In alternativa un taxi nero, circa 10 minuti.</p>
       <div class="ride"><span class="line t">Northern</span> Charing Cross → Tottenham Court Road · 2 fermate</div></div></li>
-    <li class="stop"><div class="time">11:20</div><div class="what">
+    <li class="stop" data-fisso><div class="time">11:20</div><div class="what">
       <h3>British Museum</h3>
       <p>Biglietto delle <b>11:20</b>. Circa 2 ore: la Stele di Rosetta, le mummie egizie, gli scacchi di Lewis e l'elmo di Sutton Hoo, sotto il grande tetto di vetro della Great Court.</p>
       <div class="tags"><span class="tag ok">Biglietto acquistato</span></div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=British+Museum" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
     <li class="stop"><div class="time">13:30</div><div class="what">
-      <h3>Pranzo a Bloomsbury</h3></div></li>
+      <h3>Pranzo a Neal's Yard e Seven Dials</h3>
+      <p>Circa 10 minuti a piedi dal museo. Un cortiletto nascosto con le facciate dipinte di colori vivaci e piccoli caffè. A due passi c'è <b>Seven Dials</b>, l'incrocio di sette strade con la colonna delle meridiane, e intorno le luci di Natale di Covent Garden.</p>
+      <div class="tags"><span class="tag free">Gratis</span></div>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Neal's+Yard+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
     <li class="stop"><div class="time">14:30</div><div class="what">
       <h3>Trafalgar Square e National Gallery</h3>
       <p>L'albero di Natale regalato dalla Norvegia. Dentro, Bond incontra Q davanti a <b>"The Fighting Temeraire"</b> di Turner in <i>Skyfall</i>: chiedete al personale in che sala è esposto.</p>
       <p class="film"><b>Film sul tragitto, se avete tempo:</b> 15 minuti a piedi lungo lo Strand c'è <b>Australia House</b>, dove hanno girato l'interno della banca Gringott. Si vede solo la facciata.</p>
       <div class="tags"><span class="tag bond">007</span><span class="tag free">Gratis</span></div>
-      <div class="ride"><span class="line t">Northern</span> Tottenham Court Road → Charing Cross · 2 fermate</div>
+      <p>Da Neal's Yard circa 15 minuti a piedi, attraverso Covent Garden.</p>
       <a class="map" href="https://www.google.com/maps/search/?api=1&query=National+Gallery+London" target="_blank" rel="noopener">Apri sulla mappa ↗</a></div></li>
     <li class="stop"><div class="time">15:15</div><div class="what">
       <h3>Westminster</h3>
       <p>Dieci minuti a piedi lungo Whitehall. Big Ben e Parlamento. La <b>stazione della metro di Westminster</b> compare nell'<i>Ordine della Fenice</i>. Il <b>Westminster Bridge</b> è il finale di <i>Spectre</i>.</p>
       <div class="tags"><span class="tag hp">Harry Potter</span><span class="tag bond">007</span><span class="tag free">Gratis</span></div></div></li>
-    <li class="stop"><div class="time">15:45</div><div class="what">
+    <li class="stop" data-fisso><div class="time">15:45</div><div class="what">
       <h3>London Eye al tramonto</h3>
       <p>Prenotate verso le 15:45–16:00, quando la città si accende. Dall'alto cercate il palazzo dell'<b>MI6</b> e il <b>Lambeth Bridge</b> rosso del Nottetempo, verso sud.</p>
       <div class="tags"><span class="tag book">Prenotare fascia oraria</span><span class="tag bond">007</span><span class="tag hp">Harry Potter</span></div>
@@ -534,7 +547,7 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
 <section id="lunedi">
   <div class="sec-head"><h2>Partenza</h2><span class="date">Lunedì 7 dicembre</span></div>
   <ol class="tl">
-    <li class="stop"><div class="time">4:00</div><div class="what">
+    <li class="stop" data-fisso><div class="time">4:00</div><div class="what">
       <h3>Taxi prenotato verso Heathrow</h3>
       <p>Di notte circa 20–30 minuti, circa <b>£40–55</b> (indicativo). Esempio per un volo alle 7:00: essere al terminal verso le 4:45. La metro nella notte tra domenica e lunedì non circola e i primi treni per Heathrow partono troppo tardi.</p>
       <div class="tags"><span class="tag book">Prenotare da casa</span></div></div></li>
@@ -669,6 +682,19 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
       </details>
     </article>
 
+    <article class="mg" id="mg-camden" data-keys="Camden Market">
+      <div class="mg-head"><h3>Camden Town e Camden Market</h3><span class="tag bond">Sab</span></div>
+      <p>Il quartiere alternativo di Londra, famoso per i mercati, la musica e le facciate decorate. Intorno alle chiuse del Regent's Canal.</p>
+      <details><summary>Curiosità, storie, film e musica</summary>
+        <ul class="mg-facts">
+          <li><b>Storia</b>Il mercato è nato nel 1974 con poche bancarelle vicino alla chiusa del canale. Oggi è uno dei mercati più visitati di Londra.</li>
+          <li><b>Musica</b>Camden è legata al punk e alla musica dal vivo. Nello Stables Market c'è la statua di bronzo di Amy Winehouse, che abitava nel quartiere.</li>
+          <li><b>Per i ragazzi</b>Guardate in alto: sopra i negozi di Camden High Street ci sono scarpe, draghi e aerei giganti. Al canale si vedono le chiuse che alzano e abbassano le barche.</li>
+        </ul>
+        <p class="mg-links">Approfondisci: <a href="https://it.wikipedia.org/wiki/Special:Search?search=Camden+Market" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.camdenmarket.com/" target="_blank" rel="noopener">Sito ufficiale</a></p>
+      </details>
+    </article>
+
     <article class="mg" id="mg-torre" data-keys="Torre di Londra">
       <div class="mg-head"><h3>Torre di Londra</h3><span class="tag bond">Sab</span></div>
       <p>Fortezza, palazzo reale e prigione per quasi mille anni. Oggi custodisce i Gioielli della Corona ed è sorvegliata dai Beefeaters, che ci vivono con le loro famiglie.</p>
@@ -751,7 +777,7 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
     </article>
 
     <article class="mg" id="mg-tate" data-keys="Tate Modern">
-      <div class="mg-head"><h3>Tate Modern</h3><span class="tag bond">Sab</span></div>
+      <div class="mg-head"><h3>Tate Modern</h3><span class="tag bond">Da fuori</span></div>
       <p>Uno dei musei d'arte moderna più visitati al mondo, gratuito, dentro una vecchia centrale elettrica sul Tamigi. Aperto nel 2000.</p>
       <details><summary>Curiosità, storie, film e musica</summary>
         <ul class="mg-facts">
@@ -764,25 +790,12 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
       </details>
     </article>
 
-    <article class="mg" id="mg-nealsyard" data-keys="Neal's Yard">
-      <div class="mg-head"><h3>Neal's Yard e Seven Dials</h3><span class="tag bond">Sab</span></div>
-      <p>Un cortile colorato nascosto tra le vie di Covent Garden. Lì accanto Seven Dials, l'incrocio a stella con la colonna delle meridiane.</p>
-      <details><summary>Curiosità, storie, film e musica</summary>
-        <ul class="mg-facts">
-          <li><b>Storia</b>Il nome viene da Thomas Neale, che alla fine del Seicento progettò il quartiere di Seven Dials con sette strade che partono da una colonna centrale.</li>
-          <li><b>Per i ragazzi</b>Contate le meridiane sulla colonna di Seven Dials: sono sei, perché la colonna stessa fa da settima.</li>
-          <li><b>Da cercare</b>Le facciate dipinte di arancione, blu e verde nel cortile, e in Short's Gardens la storica bottega di formaggi Neal's Yard Dairy.</li>
-        </ul>
-        <p class="mg-links">Approfondisci: <a href="https://it.wikipedia.org/wiki/Special:Search?search=Seven+Dials" target="_blank" rel="noopener">Wikipedia</a></p>
-      </details>
-    </article>
-
     <article class="mg" id="mg-battersea" data-keys="Battersea Power Station">
       <div class="mg-head"><h3>Battersea Power Station</h3><span class="tag bond">Sab</span></div>
       <p>La centrale a carbone più famosa di Londra, con quattro ciminiere bianche. Chiusa nel 1983, riaperta nel 2022 con negozi, ristoranti e appartamenti.</p>
       <details><summary>Curiosità, storie, film e musica</summary>
         <ul class="mg-facts">
-          <li><b>Per i ragazzi</b>L'ha progettata Giles Gilbert Scott, lo stesso della Tate Modern e della cabina telefonica rossa: oggi avete visto due delle sue centrali.</li>
+          <li><b>Per i ragazzi</b>L'ha progettata Giles Gilbert Scott, lo stesso della Tate Modern e della cabina telefonica rossa: oggi ne avete viste due, con la Tate Modern dal Millennium Bridge.</li>
           <li><b>Musica</b>È sulla copertina dell'album <i>Animals</i> dei Pink Floyd (1977), con un maiale gonfiabile che vola tra le ciminiere. Durante le foto il maiale si staccò davvero e volò via.</li>
           <li><b>Da non perdere</b>Il Lift 109: un ascensore di vetro sale dentro la ciminiera nord-ovest fino a 109 metri, con vista su tutta Londra.</li>
         </ul>
@@ -844,6 +857,19 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
           <li><b>Curiosità</b>La Great Court, coperta dal tetto di vetro di Norman Foster nel 2000, è una delle più grandi piazze coperte d'Europa. Nella sala di lettura al centro studiò e scrisse Karl Marx.</li>
         </ul>
         <p class="mg-links">Approfondisci: <a href="https://it.wikipedia.org/wiki/Special:Search?search=British+Museum" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.britishmuseum.org/" target="_blank" rel="noopener">Sito ufficiale</a> · <a href="https://www.youtube.com/results?search_query=British+Museum+Rosetta+Stone+for+kids" target="_blank" rel="noopener">Video sulla Stele di Rosetta</a></p>
+      </details>
+    </article>
+
+    <article class="mg" id="mg-nealsyard" data-keys="Neal's Yard">
+      <div class="mg-head"><h3>Neal's Yard e Seven Dials</h3><span class="tag bond">Dom</span></div>
+      <p>Un cortile colorato nascosto tra le vie di Covent Garden. Lì accanto Seven Dials, l'incrocio a stella con la colonna delle meridiane.</p>
+      <details><summary>Curiosità, storie, film e musica</summary>
+        <ul class="mg-facts">
+          <li><b>Storia</b>Il nome viene da Thomas Neale, che alla fine del Seicento progettò il quartiere di Seven Dials con sette strade che partono da una colonna centrale.</li>
+          <li><b>Per i ragazzi</b>Contate le meridiane sulla colonna di Seven Dials: sono sei, perché la colonna stessa fa da settima.</li>
+          <li><b>Da cercare</b>Le facciate dipinte di arancione, blu e verde nel cortile, e in Short's Gardens la storica bottega di formaggi Neal's Yard Dairy.</li>
+        </ul>
+        <p class="mg-links">Approfondisci: <a href="https://it.wikipedia.org/wiki/Special:Search?search=Seven+Dials" target="_blank" rel="noopener">Wikipedia</a></p>
       </details>
     </article>
 
@@ -974,9 +1000,10 @@ nav.bar a.today{background:var(--red);border-color:var(--red);color:var(--surfac
   <p class="lead noprint">Spuntate man mano: le spunte restano salvate su questo telefono.</p>
   <div class="note" style="margin-top:0;margin-bottom:14px"><b>Già acquistati.</b> Natural History Museum, venerdì 4 alle 16:30 · British Museum, domenica 6 alle 11:20. Tenete i biglietti a portata di mano sul telefono.</div>
   <ul class="check">
-    <li><label><input type="checkbox" id="b2"><span>Torre di Londra, sabato 5 mattina<small>Biglietto famiglia online</small></span></label></li>
+    <li><label><input type="checkbox" id="b2"><span>Torre di Londra, sabato 5 verso le 11:45<small>Biglietto famiglia online</small></span></label></li>
     <li><label><input type="checkbox" id="b5"><span>London Eye, domenica 6 verso le 15:45–16:00</span></label></li>
-    <li><label><input type="checkbox" id="b20"><span>Lift 109 a Battersea, sabato 5 verso le 18:00<small>Facoltativo, controllare orari e biglietti</small></span></label></li>
+    <li><label><input type="checkbox" id="b21"><span>Garden at 120, sabato 5 verso le 16:00<small>Gratis: controllare orari e se serve prenotare</small></span></label></li>
+    <li><label><input type="checkbox" id="b20"><span>Lift 109 a Battersea, sabato 5 dalle 17:30<small>Facoltativo, controllare orari e biglietti</small></span></label></li>
     <li><label><input type="checkbox" id="b7"><span>Taxi Heathrow → casa, giovedì 3 ore 21<small>Monovolume o Uber XL</small></span></label></li>
     <li><label><input type="checkbox" id="b8"><span>Taxi casa → Heathrow, lunedì 7 ore 4:00<small>Monovolume o Uber XL</small></span></label></li>
     <li><label><input type="checkbox" id="b12"><span>Controllare il calendario del Cambio della Guardia<small>Venerdì 4 alle 11:00 a Buckingham Palace</small></span></label></li>
@@ -1048,9 +1075,65 @@ document.querySelectorAll('.check input').forEach(function(box){
 })();
 </script>
 <script>
+// Spunta "Fatto" per ogni tappa: salva l'ora e ricalcola gli orari delle tappe successive.
+// Le tappe con data-fisso (biglietti e cerimonie) non si spostano: se si è in ritardo compare un avviso.
+(function tappe(){
+  var avvio=Date.now(),base=null;
+  try{var t=new URLSearchParams(location.search).get('prova');if(t)base=new Date(t).getTime()}catch(e){}
+  function adesso(){return new Date(base===null?Date.now():base+(Date.now()-avvio))}
+  function hm(m){m=((m%1440)+1440)%1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+  function leggi(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function scrivi(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+  document.querySelectorAll('section[id]').forEach(function(sec){
+    var stops=[].slice.call(sec.querySelectorAll('ol.tl > .stop'));if(!stops.length)return;
+    stops.forEach(function(st){
+      var tm=st.querySelector('.time'),m=tm.textContent.match(/(\d{1,2}):(\d{2})/);
+      st.dataset.orig=tm.textContent;st.dataset.min=m?(+m[1])*60+(+m[2]):'';st.dataset.pian=st.dataset.min;
+      var h=st.querySelector('h3'),key='londra-fatto-'+sec.id+'-'+(h?h.textContent:'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      var lab=document.createElement('label');lab.className='fatto noprint';
+      var box=document.createElement('input');box.type='checkbox';var txt=document.createElement('span');
+      lab.appendChild(box);lab.appendChild(txt);st.querySelector('.what').appendChild(lab);
+      st._key=key;st._box=box;st._txt=txt;
+      box.addEventListener('change',function(){
+        scrivi(key,box.checked?String(adesso().getTime()):null);calcola();
+        if(window.segnaAdesso)window.segnaAdesso();
+      });
+    });
+    function calcola(){
+      var ultimo=-1,fine=null;
+      stops.forEach(function(st,i){
+        var v=leggi(st._key);st._box.checked=!!v;st.classList.toggle('done',!!v);
+        if(v){var d=new Date(+v);st._txt.textContent='Fatto alle '+hm(d.getHours()*60+d.getMinutes());ultimo=i;fine=d.getHours()*60+d.getMinutes()}
+        else st._txt.textContent='Fatto';
+      });
+      var delta=0,partito=false;
+      stops.forEach(function(st,i){
+        var tm=st.querySelector('.time'),p=st.dataset.pian,av=st.querySelector('.ritardo');if(av)av.remove();
+        var lbl=tm.querySelector('.now-label');
+        tm.textContent=st.dataset.orig;st.dataset.min=p;
+        if(i<=ultimo||p===''){if(lbl)tm.appendChild(lbl);return}
+        p=+p;
+        if(ultimo<0){if(lbl)tm.appendChild(lbl);return}
+        if(!partito){partito=true;delta=fine-p;if(delta<-720)delta+=1440;if(delta>720)delta-=1440}
+        delta=Math.round(delta/5)*5;
+        if(st.hasAttribute('data-fisso')){
+          if(delta>=5){var w=document.createElement('p');w.className='ritardo';w.textContent='Orario fisso: con il ritardo arrivereste verso le '+hm(p+delta)+'. Accorciate le tappe prima o andate direttamente.';st.querySelector('.what').insertBefore(w,st.querySelector('.what').children[1]||null)}
+          if(delta<0)delta=0;
+        }else if(delta!==0){
+          var n=p+delta;st.dataset.min=n;
+          tm.innerHTML='<span class="ric">≈'+hm(n)+'</span><span class="prev">'+st.dataset.orig.replace(/[<>&]/g,'')+'</span>';
+        }
+        if(lbl)tm.appendChild(lbl);
+      });
+    }
+    calcola();
+  });
+})();
+</script>
+<script>
 (function oggi(){
   var GIORNI={'2026-12-03':'giovedi','2026-12-04':'venerdi','2026-12-05':'sabato','2026-12-06':'domenica','2026-12-07':'lunedi'};
-  var now=new Date();
+  var now=new Date(),avvio=Date.now();
   try{var t=new URLSearchParams(location.search).get('prova');if(t)now=new Date(t)}catch(e){}
   var pad=function(n){return String(n).padStart(2,'0')};
   var id=GIORNI[now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())];
@@ -1059,9 +1142,13 @@ document.querySelectorAll('.check input').forEach(function(box){
   if(link){link.classList.add('today');link.setAttribute('aria-current','date');link.textContent='Oggi · '+link.textContent}
   var badge=document.createElement('span');badge.className='tag today-tag';badge.textContent='Oggi';sec.querySelector('.sec-head').appendChild(badge);
   // La tappa in corso è l'ultima con un orario già passato
-  var mins=now.getHours()*60+now.getMinutes(),cur=null;
-  sec.querySelectorAll('.stop').forEach(function(st){var m=st.querySelector('.time').textContent.match(/(\d{1,2}):(\d{2})/);if(m&&(+m[1])*60+(+m[2])<=mins)cur=st});
-  if(cur){cur.classList.add('now');var l=document.createElement('span');l.className='now-label';l.textContent='Adesso';cur.querySelector('.time').appendChild(l)}
+  window.segnaAdesso=function(){
+    var d=new Date(now.getTime()+(Date.now()-avvio)),mins=d.getHours()*60+d.getMinutes(),cur=null;
+    sec.querySelectorAll('.stop').forEach(function(st){st.classList.remove('now');var o=st.querySelector('.now-label');if(o)o.remove();var m=st.dataset.min;if(m!==undefined&&m!==''&&+m<=mins)cur=st});
+    if(cur){cur.classList.add('now');var l=document.createElement('span');l.className='now-label';l.textContent='Adesso';cur.querySelector('.time').appendChild(l)}
+    return cur;
+  };
+  var cur=window.segnaAdesso();
   if(!location.hash)(cur||sec).scrollIntoView({block:'start'});
 })();
 </script>
